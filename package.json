@@ -1,0 +1,22 @@
+{
+  "name": "pdf-converter",
+  "version": "1.0.0",
+  "description": "A beautiful PDF converter with compress, split, and merge functionality",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "pdf",
+    "converter",
+    "compress",
+    "split",
+    "merge",
+    "pdf-lib"
+  ],
+  "author": "PDF Converter",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

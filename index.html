@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Converter - Split, Merge & Compress</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF Converter</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-tab="compress">
+                        <i class="fas fa-compress-alt"></i>
+                        Compress
+                    </button>
+                    <button class="nav-btn" data-tab="split">
+                        <i class="fas fa-cut"></i>
+                        Split
+                    </button>
+                    <button class="nav-btn" data-tab="merge">
+                        <i class="fas fa-object-group"></i>
+                        Merge
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <!-- Compress Tab -->
+                <div class="tab-content active" id="compress-tab">
+                    <div class="feature-header">
+                        <h1>Compress PDF</h1>
+                        <p>Reduce your PDF file size while maintaining quality</p>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" id="compress-upload">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Drop your PDF here or click to browse</h3>
+                            <p>Maximum file size: 100MB</p>
+                            <input type="file" id="compress-file-input" accept=".pdf" hidden>
+                            <button class="browse-btn">Browse Files</button>
+                        </div>
+                        
+                        <div class="compression-options" style="display: none;">
+                            <h4>Compression Level</h4>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="compression" value="low" checked>
+                                    <span class="radio-custom"></span>
+                                    <div>
+                                        <strong>Low Compression</strong>
+                                        <small>Best quality, larger file size</small>
+                                    </div>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="compression" value="medium">
+                                    <span class="radio-custom"></span>
+                                    <div>
+                                        <strong>Medium Compression</strong>
+                                        <small>Balanced quality and size</small>
+                                    </div>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="compression" value="high">
+                                    <span class="radio-custom"></span>
+                                    <div>
+                                        <strong>High Compression</strong>
+                                        <small>Smaller size, reduced quality</small>
+                                    </div>
+                                </label>
+                            </div>
+                            <button class="process-btn" id="compress-btn">
+                                <i class="fas fa-compress-alt"></i>
+                                Compress PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Split Tab -->
+                <div class="tab-content" id="split-tab">
+                    <div class="feature-header">
+                        <h1>Split PDF</h1>
+                        <p>Extract specific pages or split your PDF into multiple files</p>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" id="split-upload">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Drop your PDF here or click to browse</h3>
+                            <p>Select a PDF file to split</p>
+                            <input type="file" id="split-file-input" accept=".pdf" hidden>
+                            <button class="browse-btn">Browse Files</button>
+                        </div>
+                        
+                        <div class="split-options" style="display: none;">
+                            <h4>Split Options</h4>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="split-mode" value="pages" checked>
+                                    <span class="radio-custom"></span>
+                                    <div>
+                                        <strong>Extract Pages</strong>
+                                        <small>Specify page ranges to extract</small>
+                                    </div>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="split-mode" value="every">
+                                    <span class="radio-custom"></span>
+                                    <div>
+                                        <strong>Split Every N Pages</strong>
+                                        <small>Split into files of equal page count</small>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="split-config">
+                                <div class="input-group" id="pages-input">
+                                    <label>Page Range (e.g., 1-5, 8-10, 15)</label>
+                                    <input type="text" placeholder="1-3, 5, 7-9" id="page-ranges">
+                                </div>
+                                <div class="input-group" id="every-input" style="display: none;">
+                                    <label>Pages per file</label>
+                                    <input type="number" placeholder="2" min="1" id="pages-per-file">
+                                </div>
+                            </div>
+                            
+                            <button class="process-btn" id="split-btn">
+                                <i class="fas fa-cut"></i>
+                                Split PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Merge Tab -->
+                <div class="tab-content" id="merge-tab">
+                    <div class="feature-header">
+                        <h1>Merge PDFs</h1>
+                        <p>Combine multiple PDF files into a single document</p>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" id="merge-upload">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Drop multiple PDFs here or click to browse</h3>
+                            <p>Select multiple PDF files to merge</p>
+                            <input type="file" id="merge-file-input" accept=".pdf" multiple hidden>
+                            <button class="browse-btn">Browse Files</button>
+                        </div>
+                        
+                        <div class="merge-list" style="display: none;">
+                            <h4>Files to Merge</h4>
+                            <div id="file-list" class="file-list"></div>
+                            <button class="process-btn" id="merge-btn">
+                                <i class="fas fa-object-group"></i>
+                                Merge PDFs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section" id="progress-section" style="display: none;">
+                    <div class="progress-card">
+                        <div class="progress-icon">
+                            <i class="fas fa-cog fa-spin"></i>
+                        </div>
+                        <h3 id="progress-title">Processing...</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-text">Please wait while we process your PDF...</p>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section" id="result-section" style="display: none;">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Processing Complete!</h3>
+                        <p id="result-text">Your PDF has been processed successfully.</p>
+                        <div class="result-actions">
+                            <button class="download-btn" id="download-btn">
+                                <i class="fas fa-download"></i>
+                                Download Result
+                            </button>
+                            <button class="new-process-btn" id="new-process-btn">
+                                Process Another File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 PDF Converter. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
